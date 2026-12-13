@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
+  <title>Non-REM ADM Player | Library demo</title><link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header><div><span class="eyebrow">NON-REM STUDIO / WEB AUDIO ADM PREVIEW</span><h1>Non-REM <span>ADM Player</span></h1></div><div class="header-right"><span class="badge" id="stateBadge">empty</span><a href="../minimal.html">最小HTML ↗</a></div></header>
+  <main>
+    <section class="stage-card">
+      <div class="stage-heading"><div><h2>Listening field</h2><p id="sceneSummary">音源を準備しています</p></div><span class="axis-note">FRONT ↑ · 相対距離</span></div>
+      <canvas id="stage" aria-label="ADMオブジェクトの位置とレベル" width="1200" height="700"></canvas>
+      <div id="nonDirectional" class="non-directional" hidden aria-label="方向・距離を使わない出力"></div>
+      <div class="stage-legend"><span><i class="dot bed"></i>DirectSpeakers</span><span><i class="dot object"></i>Objects</span><span><i class="dot lfe"></i>LFE</span><span>番号はTrack一覧に対応 · 位置・gain・extentはADMから取得</span></div>
+      <div class="transport">
+        <div class="transport-buttons"><button id="play" class="primary" disabled>再生</button><button id="pause" disabled>一時停止</button><button id="stop" disabled>停止</button><output id="clock">0:00 / 0:00</output><span class="master-meter"><i id="masterMeter"></i></span></div>
+        <label class="seek-label"><span class="sr-only">再生位置</span><input type="range" id="seek" min="0" max="0" step="0.01" value="0" disabled></label>
+      </div>
+    </section>
+    <aside class="controls">
+      <section class="panel"><div class="section-title"><span>01</span><h2>音源</h2></div>
+        <label class="file-label">ファイルを選ぶ<input id="file" type="file" accept=".wav,.bwf,.opus,.ogg,audio/*"></label>
+        <p class="file-name" id="fileName">SurroundDEMO_v1.opus</p>
+        <div class="button-grid"><button id="demo">OGGデモを選ぶ</button><button id="prepare">再生用に準備</button><button id="inspect">メタデータ検査</button><button id="decode">デコードのみ</button></div>
+        <div class="progress"><i id="progressBar"></i></div><p class="status" id="status" aria-live="polite">デモ音源を読み込み中…</p><button id="cancel" class="quiet" disabled>準備を中断</button>
+      </section>
+      <section class="panel"><div class="section-title"><span>02</span><h2>リスニング</h2></div>
+        <label class="slider-label">Master <output id="volumeValue">0.85</output><input id="volume" type="range" min="0" max="1.6" step="0.01" value="0.85"></label>
+        <label class="slider-label">Yaw <output id="yawValue">0°</output><input id="yaw" type="range" min="-180" max="180" step="1" value="0"></label>
+        <label class="slider-label">Pitch <output id="pitchValue">0°</output><input id="pitch" type="range" min="-60" max="60" step="1" value="0"></label>
+        <div class="button-grid"><button id="reset">向きをリセット</button><label class="select-label">Space<select id="space"><option value="3d">3D</option><option value="2d">2D</option></select></label></div>
+        <label class="layout-label">PCM layout<select id="layout" disabled><option value="auto">ADM / 自動検出</option></select></label>
+      </section>
+      <section class="panel"><div class="section-title"><span>03</span><h2>状態</h2></div><dl id="diagnostics"></dl><button id="dispose" class="quiet">解放して作り直す</button><p class="note">停止・seek・再読込を繰り返して確認できます。ヘッドホン推奨。</p></section>
+    </aside>
+    <section class="details-card"><div class="detail-tabs"><button class="active" data-tab="tracks">Tracks <span id="trackCount">0</span></button><button data-tab="metadata">Metadata</button><button data-tab="events">Events</button></div>
+      <div id="tracks" class="tab-content"><div class="track-scroll"><table><thead><tr><th>Track / UID</th><th>Type</th><th>Azimuth</th><th>Elevation</th><th>Distance</th><th>Gain</th><th>Extent W/H/D</th><th>Level</th></tr></thead><tbody id="trackRows"></tbody></table></div></div>
+      <div id="metadata" class="tab-content" hidden><pre id="metadataText">メタデータ検査の結果がここに表示されます。</pre></div>
+      <div id="events" class="tab-content" hidden><pre id="eventLog"></pre></div>
+    </section>
+  </main>
+  <footer><span>Copyright © 2026 Takayuki Noami / Non-REM Studio.</span><span>ブラウザ内蔵HRTFのプレビュー · 完全なADM適合・Dolby互換は保証しません</span></footer>
+  <script src="../../dist/adm-player.min.js"></script><script src="demo.js" defer></script>
+</body></html>

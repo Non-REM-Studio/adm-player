@@ -1,0 +1,33 @@
+# Local/editor files
+.DS_Store
+.AppleDouble
+*.swp
+*.swo
+.env
+.env.*
+!.env.example
+*.log
+
+# Tooling and generated output
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+.tmp/
+tmp/
+__pycache__/
+*.py[cod]
+
+# Local audio inputs; do not commit delivery masters or demo recordings.
+*.[wW][aA][vV]
+*.[bB][wW][fF]
+*.[aA][iI][fF]
+*.[aA][iI][fF][fF]
+*.[fF][lL][aA][cC]
+*.[mM][pP]3
+*.[mM]4[aA]
+*.[oO][gG][gG]
+*.[oO][pP][uU][sS]
+/samples/
+/fixtures/

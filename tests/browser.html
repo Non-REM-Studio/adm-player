@@ -1,0 +1,14 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>ADMPlayer.js browser verification</title>
+<style>body{font:14px/1.6 system-ui;margin:30px;max-width:960px}pre{white-space:pre-wrap}button{padding:10px}</style>
+<h1>ADMPlayer.js ブラウザ検証</h1><p>実OGGデモと人工ADM BWFを使い、公開API、Web Audio出力、資源解放を検証します。約1GiB以上の空きメモリが必要です。</p>
+<button id="run">検証を実行</button><pre id="result">未実行</pre>
+<script src="../dist/adm-player.min.js"></script><script type="module">
+import { runBrowserVerification } from './browser-tests.js';
+document.getElementById('run').onclick = () => {
+  document.getElementById('run').disabled = true;
+  window.verificationPromise = runBrowserVerification(message => { document.getElementById('result').textContent = message; })
+    .then(result => { window.verificationResult = result; document.getElementById('result').textContent = JSON.stringify(result, null, 2); return result; })
+    .catch(error => { window.verificationError = error.stack; document.getElementById('result').textContent = error.stack; throw error; })
+    .finally(() => { document.getElementById('run').disabled = false; });
+};
+</script></html>

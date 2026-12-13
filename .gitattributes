@@ -1,0 +1,2 @@
+# Preserve the vendor wrapper's embedded WASM byte strings without text conversion.
+src/opus-decoder-vendor.js binary

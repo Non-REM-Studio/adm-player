@@ -1,0 +1,28 @@
+{
+  "dateJst": "2026-12-13",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "checks": [
+    "real Ogg inspect: XML, 24 UID/chna mappings, 21429 blocks",
+    "real Ogg load: 24 tracks, 122 seconds, baseline peak and 312-frame padding; no autoplay",
+    "real-time Web Audio output and 24 mono sources",
+    "pause, seek, restart, orientation, 2d/3d, volume",
+    "seek to end, natural end, stop and route cleanup",
+    "Ogg load cancellation",
+    "artificial ADM BWF PCM: XML/chna, moving position/gain/extent, AudioParam curve, natural end",
+    "PCM 5.1/LFE, layout, independent instances, borrowed/destination context",
+    "mid-decode cancellation",
+    "load race, re-load, borrowed disposal, owned context close"
+  ],
+  "listening": "Not performed",
+  "sampleSha256": "c99690ebdac3630d1b191d336733dc18902739956ebcd00ec166b35fc9ea59d4",
+  "decode": {
+    "tracks": 24,
+    "duration": 122,
+    "sampleRate": 48000,
+    "peak": 0.7380533218383789,
+    "paddedFrames": 312
+  },
+  "outputPeakAt7Seconds": 0.11385990679264069,
+  "status": "passed",
+  "bundle": "iife"
+}

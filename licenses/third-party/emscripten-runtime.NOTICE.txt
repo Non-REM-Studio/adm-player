@@ -1,0 +1,13 @@
+Emscripten 4.0.7 runtime source notices
+
+system/lib/emmalloc.c
+Copyright 2018 The Emscripten Authors.  All rights reserved.
+
+system/lib/libc/sbrk.c
+Copyright 2019 The Emscripten Authors.  All rights reserved.
+
+system/lib/libc/emscripten_get_heap_size.c
+Copyright 2021 The Emscripten Authors.  All rights reserved.
+
+These source files are available under the MIT license or the University of
+Illinois/NCSA Open Source License. Both texts are in emscripten.LICENSE.

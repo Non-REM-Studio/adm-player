@@ -1,0 +1,51 @@
+{
+  "dateJst": "2026-10-02",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+  "checks": [
+    "real Ogg inspect: XML, 24 UID/chna mappings, 21429 blocks",
+    "real Ogg load: 24 tracks, 122 seconds, baseline peak and 312-frame padding; no autoplay",
+    "real-time Web Audio output and 24 mono sources",
+    "pause, seek, restart, orientation, 2d/3d, volume",
+    "seek to end, natural end, stop and route cleanup",
+    "Ogg load cancellation",
+    "artificial ADM BWF PCM: XML/chna, moving position/gain/extent, AudioParam curve, natural end",
+    "PCM 5.1/LFE, layout, independent instances, borrowed/destination context",
+    "mid-decode cancellation",
+    "load race, re-load, borrowed disposal, owned context close"
+  ],
+  "listening": "Not performed",
+  "sampleSha256": "c99690ebdac3630d1b191d336733dc18902739956ebcd00ec166b35fc9ea59d4",
+  "decode": {
+    "tracks": 24,
+    "duration": 122,
+    "sampleRate": 48000,
+    "peak": 0.7380533218383789,
+    "paddedFrames": 312
+  },
+  "outputPeakAt7Seconds": 0.11603975296020508,
+  "status": "passed",
+  "nodeTests": {
+    "runtime": "v24.6.0",
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  "bundle": {
+    "file": "dist/adm-player.min.js",
+    "bytes": 134121,
+    "sha256": "8b60d37f42bf9424fb05ec8188d15cee719e0cc6fdb8069b50bf75acf15c940c",
+    "externalImports": 0
+  },
+  "minimalHtml": {
+    "tracks": 24,
+    "duration": 122,
+    "outputPeak": 0.21554996073246002,
+    "requestedResources": [
+      "examples/minimal.html",
+      "dist/adm-player.min.js",
+      "examples/demo/assets/SurroundDEMO_v1.opus"
+    ],
+    "consoleErrors": 0,
+    "consoleWarnings": 0
+  }
+}
